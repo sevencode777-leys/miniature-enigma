@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crate Impare - إعلان اللعبة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0F1724 0%, #2B3940 50%, #7B5E3A 100%);
+        }
+        
+        .golden-glow {
+            box-shadow: 0 0 20px rgba(201, 166, 107, 0.6);
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 20px rgba(201, 166, 107, 0.6); }
+            to { box-shadow: 0 0 30px rgba(201, 166, 107, 0.9); }
+        }
+        
+        .sparkle {
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .boss-eyes {
+            animation: boss-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes boss-glow {
+            from { fill: #9B6CFF; filter: drop-shadow(0 0 5px #9B6CFF); }
+            to { fill: #6EE7F4; filter: drop-shadow(0 0 15px #6EE7F4); }
+        }
+        
+        .march-animation {
+            animation: march 4s linear infinite;
+        }
+        
+        @keyframes march {
+            0% { transform: translateX(100px); }
+            100% { transform: translateX(-20px); }
+        }
+        
+        .cta-glow {
+            background: linear-gradient(45deg, #C9A66B, #7B5E3A);
+            transition: all 0.3s ease;
+        }
+        
+        .cta-glow:hover {
+            background: linear-gradient(45deg, #7B5E3A, #C9A66B);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 166, 107, 0.4);
+        }
+        
+        .night-counter {
+            background: rgba(15, 23, 36, 0.8);
+            border: 2px solid #C9A66B;
+        }
+        
+        .resource-bar {
+            background: rgba(43, 57, 64, 0.9);
+            border: 1px solid #7B5E3A;
+        }
+        
+        .isometric-building {
+            transform: rotateX(60deg) rotateY(-45deg) rotateZ(0deg);
+            transform-style: preserve-3d;
+        }
+        
+        .crystal-crate {
+            background: linear-gradient(45deg, #6EE7F4, #9B6CFF);
+            animation: crystal-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes crystal-pulse {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 20px rgba(110, 231, 244, 0.6);
+            }
+            50% { 
+                transform: scale(1.05) rotate(2deg);
+                box-shadow: 0 0 30px rgba(155, 108, 255, 0.8);
+            }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen overflow-hidden relative">
+    <!-- HUD Top Bar -->
+    <div class="absolute top-4 right-4 left-4 z-50 flex justify-between items-center">
+        <div class="night-counter px-4 py-2 rounded-lg">
+            <span class="text-white font-bold text-lg">الليلة: <span id="nightCounter" class="text-yellow-400">32</span></span>
+        </div>
+        <div class="resource-bar px-4 py-2 rounded-lg flex gap-4">
+            <div class="flex items-center gap-1">
+                <span class="text-yellow-400">🪙</span>
+                <span class="text-white text-sm">1,250</span>
+            </div>
+            <div class="flex items-center gap-1">
+                <span class="text-gray-400">🪨</span>
+                <span class="text-white text-sm">890</span>
+            </div>
+            <div class="flex items-center gap-1">
+                <span class="text-amber-600">🪵</span>
+                <span class="text-white text-sm">650</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Scene -->
+    <div class="relative w-full h-screen flex items-center justify-center">
+        <!-- Background Mountains -->
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <!-- Sky gradient -->
+            <defs>
+                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#0F1724"/>
+                    <stop offset="100%" style="stop-color:#2B3940"/>
+                </linearGradient>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                    <feMerge> 
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#skyGradient)"/>
+            
+            <!-- Mountains -->
+            <polygon points="0,600 300,400 600,500 900,350 1200,450 1500,300 1920,400 1920,1080 0,1080" fill="#1a1a2e" opacity="0.8"/>
+            <polygon points="200,650 500,450 800,550 1100,400 1400,500 1700,350 1920,450 1920,1080 0,1080" fill="#16213e" opacity="0.6"/>
+        </svg>
+
+        <!-- Boss Shadow in Background -->
+        <div class="absolute top-20 left-20 opacity-60">
+            <svg width="300" height="400" viewBox="0 0 300 400">
+                <!-- Boss silhouette -->
+                <path d="M150 50 C120 50 100 80 100 120 L100 200 C100 220 90 240 80 250 L70 280 C60 300 70 320 90 330 L90 380 C90 390 100 400 110 400 L190 400 C200 400 210 390 210 380 L210 330 C230 320 240 300 230 280 L220 250 C210 240 200 220 200 200 L200 120 C200 80 180 50 150 50 Z" fill="#0a0a0a" opacity="0.7"/>
+                
+                <!-- Glowing eyes -->
+                <circle cx="130" cy="100" r="8" class="boss-eyes"/>
+                <circle cx="170" cy="100" r="8" class="boss-eyes"/>
+                
+                <!-- Horns -->
+                <path d="M120 60 L110 30 L125 35 Z" fill="#2a2a2a"/>
+                <path d="M180 60 L190 30 L175 35 Z" fill="#2a2a2a"/>
+            </svg>
+        </div>
+
+        <!-- Isometric City -->
+        <div class="absolute bottom-32 right-1/2 transform translate-x-1/2">
+            <!-- Main Keep/Castle -->
+            <div class="relative">
+                <svg width="200" height="250" viewBox="0 0 200 250" class="float-animation">
+                    <!-- Castle base -->
+                    <polygon points="50,200 150,200 180,170 180,120 170,110 30,110 20,120 20,170" fill="#7B5E3A" stroke="#C9A66B" stroke-width="2"/>
+                    <!-- Castle walls -->
+                    <polygon points="20,170 50,200 50,150 20,120" fill="#5a4428"/>
+                    <polygon points="150,200 180,170 180,120 150,150" fill="#5a4428"/>
+                    <!-- Tower -->
+                    <polygon points="80,110 120,110 130,100 130,60 125,55 75,55 70,60 70,100" fill="#8B6E4A" stroke="#C9A66B" stroke-width="1"/>
+                    <!-- Tower top -->
+                    <polygon points="70,100 80,110 120,110 130,100 100,80" fill="#C9A66B"/>
+                    <!-- Flag -->
+                    <rect x="98" y="55" width="4" height="30" fill="#654321"/>
+                    <polygon points="102,55 102,70 125,65 102,60" fill="#C9A66B" class="sparkle"/>
+                    <!-- Windows -->
+                    <rect x="90" y="80" width="8" height="12" fill="#FFD700" opacity="0.8"/>
+                    <rect x="102" y="80" width="8" height="12" fill="#FFD700" opacity="0.8"/>
+                </svg>
+            </div>
+
+            <!-- Resource Buildings -->
+            <div class="absolute -right-32 top-16">
+                <svg width="80" height="60" viewBox="0 0 80 60">
+                    <!-- Warehouse -->
+                    <polygon points="10,50 70,50 75,45 75,25 70,20 10,20 5,25 5,45" fill="#8B4513" stroke="#CD853F" stroke-width="1"/>
+                    <polygon points="5,45 10,50 10,30 5,25" fill="#654321"/>
+                    <polygon points="70,50 75,45 75,25 70,30" fill="#654321"/>
+                    <!-- Crates -->
+                    <rect x="15" y="35" width="12" height="12" fill="#D2691E"/>
+                    <rect x="30" y="35" width="12" height="12" fill="#D2691E"/>
+                    <rect x="45" y="35" width="12" height="12" fill="#D2691E"/>
+                </svg>
+            </div>
+
+            <!-- Farm -->
+            <div class="absolute -left-28 top-20">
+                <svg width="100" height="80" viewBox="0 0 100 80">
+                    <!-- Farm plots -->
+                    <rect x="10" y="50" width="80" height="25" fill="#228B22" stroke="#32CD32" stroke-width="1"/>
+                    <!-- Crops -->
+                    <circle cx="25" cy="60" r="3" fill="#FFD700"/>
+                    <circle cx="40" cy="60" r="3" fill="#FFD700"/>
+                    <circle cx="55" cy="60" r="3" fill="#FFD700"/>
+                    <circle cx="70" cy="60" r="3" fill="#FFD700"/>
+                    <!-- Farmhouse -->
+                    <polygon points="20,50 60,50 65,45 65,25 60,20 20,20 15,25 15,45" fill="#8B4513"/>
+                    <polygon points="35,20 45,10 55,20" fill="#CD853F"/>
+                </svg>
+            </div>
+
+            <!-- Defense Tower -->
+            <div class="absolute -right-16 -top-8">
+                <svg width="60" height="100" viewBox="0 0 60 100">
+                    <!-- Tower base -->
+                    <polygon points="15,90 45,90 50,85 50,65 45,60 15,60 10,65 10,85" fill="#696969" stroke="#C0C0C0" stroke-width="1"/>
+                    <!-- Tower top -->
+                    <polygon points="20,60 40,60 45,55 45,35 40,30 20,30 15,35 15,55" fill="#778899"/>
+                    <!-- Battlements -->
+                    <rect x="18" y="30" width="4" height="8" fill="#C0C0C0"/>
+                    <rect x="28" y="30" width="4" height="8" fill="#C0C0C0"/>
+                    <rect x="38" y="30" width="4" height="8" fill="#C0C0C0"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Marching Troops -->
+        <div class="absolute bottom-40 right-20 march-animation">
+            <svg width="150" height="60" viewBox="0 0 150 60">
+                <!-- Infantry -->
+                <g transform="translate(10,30)">
+                    <circle cx="0" cy="-15" r="5" fill="#DEB887"/>
+                    <rect x="-3" y="-10" width="6" height="15" fill="#4682B4"/>
+                    <rect x="-2" y="5" width="4" height="10" fill="#8B4513"/>
+                    <rect x="-8" y="-5" width="6" height="2" fill="#CD853F"/>
+                </g>
+                
+                <!-- Archer -->
+                <g transform="translate(40,30)">
+                    <circle cx="0" cy="-15" r="5" fill="#DEB887"/>
+                    <rect x="-3" y="-10" width="6" height="15" fill="#228B22"/>
+                    <rect x="-2" y="5" width="4" height="10" fill="#8B4513"/>
+                    <line x1="-10" y1="-8" x2="5" y2="-12" stroke="#8B4513" stroke-width="2"/>
+                </g>
+                
+                <!-- Cavalry -->
+                <g transform="translate(80,35)">
+                    <!-- Horse -->
+                    <ellipse cx="0" cy="0" rx="15" ry="8" fill="#8B4513"/>
+                    <circle cx="12" cy="-5" r="4" fill="#8B4513"/>
+                    <rect x="-8" y="-3" width="3" height="8" fill="#654321"/>
+                    <rect x="8" y="-3" width="3" height="8" fill="#654321"/>
+                    <!-- Rider -->
+                    <circle cx="-2" cy="-12" r="4" fill="#DEB887"/>
+                    <rect x="-4" y="-8" width="5" height="10" fill="#DC143C"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Crystal Crate (Foreground) -->
+        <div class="absolute bottom-20 right-1/3 crystal-crate rounded-lg p-4">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+                <!-- Crystal crate -->
+                <polygon points="40,10 65,25 65,55 40,70 15,55 15,25" fill="url(#crystalGradient)" stroke="#6EE7F4" stroke-width="2"/>
+                <defs>
+                    <linearGradient id="crystalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#6EE7F4;stop-opacity:0.8"/>
+                        <stop offset="50%" style="stop-color:#9B6CFF;stop-opacity:0.9"/>
+                        <stop offset="100%" style="stop-color:#6EE7F4;stop-opacity:0.8"/>
+                    </linearGradient>
+                </defs>
+                <!-- Inner crystal -->
+                <polygon points="40,20 55,30 55,50 40,60 25,50 25,30" fill="#FFFFFF" opacity="0.6"/>
+                <!-- Sparkles -->
+                <circle cx="30" cy="25" r="2" fill="#FFD700" class="sparkle"/>
+                <circle cx="50" cy="35" r="1.5" fill="#FFD700" class="sparkle"/>
+                <circle cx="35" cy="50" r="1" fill="#FFD700" class="sparkle"/>
+            </svg>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="absolute right-8 top-1/2 transform -translate-y-1/2 text-right max-w-md">
+            <!-- Game Logo -->
+            <div class="mb-6">
+                <h1 class="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 golden-glow mb-2">
+                    Crate Impare
+                </h1>
+                <div class="text-lg text-yellow-300 font-semibold">
+                    اجمع، ابنِ، دافع — وصنع أسطورة
+                </div>
+            </div>
+
+            <!-- Main Headline -->
+            <h2 class="text-3xl font-bold text-white mb-4 leading-tight">
+                المدن تتحدى الليالي —<br>
+                <span class="text-yellow-400">هل أنت الملك الكفء؟</span>
+            </h2>
+
+            <!-- Description -->
+            <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                دافع عن قريتك، طور جيشك، وواجه البوس في الليلة 100
+            </p>
+
+            <!-- CTA Button -->
+            <button class="cta-glow text-white font-bold py-4 px-8 rounded-lg text-xl mb-4 block w-full">
+                سجّل للبيتا
+            </button>
+
+            <!-- Beta Info -->
+            <p class="text-sm text-gray-400 mb-6">
+                النسخة التجريبية متاحة الآن — اشترك للحصول على دعوة البيتا
+            </p>
+
+            <!-- Developer Credits -->
+            <div class="text-sm text-gray-500">
+                المطوّرون: ليث ومحمود
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Elements Script -->
+    <script>
+        // Night counter animation
+        let nightCount = 32;
+        const nightCounter = document.getElementById('nightCounter');
+        
+        setInterval(() => {
+            nightCount++;
+            nightCounter.textContent = nightCount;
+            if (nightCount > 100) nightCount = 32;
+        }, 3000);
+
+        // Add screen shake effect when boss appears
+        function addScreenShake() {
+            document.body.style.animation = 'shake 0.5s ease-in-out';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 500);
+        }
+
+        // Screen shake keyframes
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-2px); }
+                75% { transform: translateX(2px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        // Trigger screen shake periodically
+        setInterval(addScreenShake, 8000);
+
+        // Add sparkle particles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.position = 'absolute';
+            sparkle.style.left = Math.random() * window.innerWidth + 'px';
+            sparkle.style.top = Math.random() * window.innerHeight + 'px';
+            sparkle.style.fontSize = '12px';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.animation = 'sparkle-fall 3s linear forwards';
+            sparkle.style.zIndex = '10';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 3000);
+        }
+
+        // Sparkle fall animation
+        const sparkleStyle = document.createElement('style');
+        sparkleStyle.textContent = `
+            @keyframes sparkle-fall {
+                0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+                100% { opacity: 0; transform: translateY(100px) rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(sparkleStyle);
+
+        // Create sparkles periodically
+        setInterval(createSparkle, 2000);
+
+        // Enhanced CTA interaction
+        document.querySelector('.cta-glow').addEventListener('click', function() {
+            // Visual feedback
+            this.style.transform = 'translateY(-3px) scale(0.95)';
+            this.style.boxShadow = '0 5px 15px rgba(255, 215, 0, 0.8)';
+            
+            setTimeout(() => {
+                this.style.transform = 'translateY(-3px) scale(1.02)';
+                this.style.boxShadow = '0 10px 30px rgba(255, 215, 0, 0.5)';
+            }, 150);
+            
+            // Create success particles
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.innerHTML = '🎉';
+                    particle.style.position = 'absolute';
+                    particle.style.right = '200px';
+                    particle.style.top = '60%';
+                    particle.style.fontSize = '20px';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.animation = 'success-burst 1s ease-out forwards';
+                    particle.style.zIndex = '100';
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 1000);
+                }, i * 100);
+            }
+            
+            setTimeout(() => {
+                alert('🎮 أهلاً بك في عالم Crate Impare!\n\n✨ سيتم توجيهك لصفحة التسجيل قريباً\n🏰 استعد لبناء إمبراطوريتك والدفاع عنها!\n\n- المطوّرون: ليث ومحمود');
+            }, 500);
+        });
+
+        // Success burst animation
+        const successStyle = document.createElement('style');
+        successStyle.textContent = `
+            @keyframes success-burst {
+                0% { 
+                    opacity: 1; 
+                    transform: translateY(0) scale(0.5) rotate(0deg); 
+                }
+                50% { 
+                    opacity: 1; 
+                    transform: translateY(-30px) scale(1.2) rotate(180deg); 
+                }
+                100% { 
+                    opacity: 0; 
+                    transform: translateY(-60px) scale(0.3) rotate(360deg); 
+                }
+            }
+        `;
+        document.head.appendChild(successStyle);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97eff32247de4f36',t:'MTc1Nzg1MzU5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
